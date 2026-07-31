@@ -145,6 +145,29 @@ a {
     color: #855d16;
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.config-quick-btn {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #edf3ef;
+    color: #244637;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.config-quick-btn:hover {
+    background: #dfeee6;
+}
+
 .flash-wrap {
     display: grid;
     gap: 8px;

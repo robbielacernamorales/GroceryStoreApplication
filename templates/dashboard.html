@@ -75,4 +75,14 @@
         <p>No sales yet for today.</p>
     {% endif %}
 </section>
+
+{% if user_role == 'admin' %}
+<section class="panel">
+    <div class="section-head">
+        <h3>Configuration</h3>
+        <a href="{{ url_for('settings') }}"><button class="alt" type="button">Open Configuration</button></a>
+    </div>
+    <p>Change your store name and inventory threshold from the Configuration page.</p>
+</section>
+{% endif %}
 {% endblock %}

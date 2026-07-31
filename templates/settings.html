@@ -2,7 +2,8 @@
 
 {% block content %}
 <section class="panel">
-    <h3>Store Settings</h3>
+    <h3>Configuration</h3>
+    <p>Update the store name shown across the app and adjust your low-stock threshold.</p>
     <form method="post" class="grid-form cols-4">
         <label>Store Name<input name="store_name" value="{{ current_store_name }}" required></label>
         <label>Low-Stock Threshold<input name="threshold" type="number" min="0" value="{{ current_threshold }}" required></label>

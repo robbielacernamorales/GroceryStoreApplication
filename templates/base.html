@@ -41,9 +41,17 @@
                     <h1>{{ store_name }}</h1>
                     <p class="subtitle">Welcome, {{ current_user }}{% if user_role %} ({{ user_role }}){% endif %}</p>
                 </div>
-                <div class="header-pill {% if low_stock_count > 0 %}warn{% endif %}">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>Low Stock: {{ low_stock_count }} item(s)</span>
+                <div class="header-actions">
+                    {% if user_role == 'admin' %}
+                    <a class="config-quick-btn" href="{{ url_for('settings') }}" title="Configuration">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Configuration</span>
+                    </a>
+                    {% endif %}
+                    <div class="header-pill {% if low_stock_count > 0 %}warn{% endif %}">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Low Stock: {{ low_stock_count }} item(s)</span>
+                    </div>
                 </div>
             </header>
             {% endif %}
