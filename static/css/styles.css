@@ -20,6 +20,9 @@ body {
     margin: 0;
     font-family: Poppins, sans-serif;
     color: var(--ink);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     background: radial-gradient(circle at 0% 0%, #d9f2e4 0, transparent 45%), radial-gradient(circle at 100% 20%, #fff2cc 0, transparent 35%), var(--bg);
 }
 
@@ -102,7 +105,7 @@ a {
 .main-panel {
     flex: 1;
     padding: 22px;
-    animation: fadein 0.4s ease;
+    animation: fadein 0.2s linear;
 }
 
 .auth-panel {
@@ -285,7 +288,7 @@ th, td {
     border-radius: 20px;
     box-shadow: var(--shadow);
     padding: 30px;
-    animation: floatin 0.45s ease;
+    animation: floatin 0.2s linear;
 }
 
 .auth-badge {
@@ -327,13 +330,20 @@ th, td {
 }
 
 @keyframes fadein {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @keyframes floatin {
-    from { opacity: 0; transform: translateY(16px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
 @media (max-width: 900px) {
