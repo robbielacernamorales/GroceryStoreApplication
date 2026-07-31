@@ -1,7 +1,6 @@
 const CACHE_NAME = 'ysg-v1';
 const CORE_ASSETS = [
   '/',
-  '/dashboard',
   '/static/css/styles.css',
   '/static/js/app.js',
   '/static/manifest.json',
@@ -35,6 +34,6 @@ self.addEventListener('fetch', (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         return response;
       })
-      .catch(() => caches.match(event.request).then((resp) => resp || caches.match('/dashboard')))
+      .catch(() => caches.match(event.request).then((resp) => resp || caches.match('/')))
   );
 });

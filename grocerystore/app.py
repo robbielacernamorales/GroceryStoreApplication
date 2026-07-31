@@ -43,7 +43,10 @@ _migrate_store_name()
 
 def create_app():
     app = Flask(__name__, template_folder="../templates", static_folder="../static")
-    app.secret_key = os.getenv("GROCERY_SECRET_KEY", CONFIG.secret_key)
+    app.secret_key = CONFIG.secret_key
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["SESSION_COOKIE_SECURE"] = os.getenv("GROCERY_SESSION_SECURE", "0").strip() in {"1", "true", "yes", "on"}
 
     @app.context_processor
     def inject_globals():

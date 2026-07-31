@@ -1,6 +1,6 @@
 # Gina's Sari-Sari Store System
 
-A local Flask web system for inventory, sales tracking, and Excel-based reporting.
+A Flask web system for inventory, sales tracking, and Excel-based reporting.
 
 ## Features
 - Login and user management
@@ -18,12 +18,12 @@ A local Flask web system for inventory, sales tracking, and Excel-based reportin
 - Password: yongsheng
 
 ## Data Storage
-- Workbook: h:/grocerystore/data/yong_sheng_store_data.xlsx
-- Report exports: h:/grocerystore/reports
-- Backups: h:/grocerystore/backups
+- Workbook: data/store_data.xlsx (default)
+- Report exports: reports
+- Backups: backups
 
 ## Setup
-1. Open a terminal in h:/grocerystore
+1. Open a terminal in the project root
 2. Create venv and install packages:
 
 ```powershell
@@ -40,6 +40,23 @@ python app.py
 
 4. Open browser:
 - http://127.0.0.1:5000
+
+## Production Setup (for Android/Google Play)
+1. Configure environment variables using `.env.example`.
+2. Run production server with Gunicorn:
+
+```bash
+gunicorn --workers 1 --threads 4 --bind 0.0.0.0:8000 wsgi:app
+```
+
+3. Put Nginx in front of Gunicorn and enable HTTPS.
+4. Use one app instance only while using Excel storage.
+
+## Publish to Google Play
+1. Deploy app publicly over HTTPS (not localhost).
+2. Generate Android `.aab` from your hosted PWA using PWABuilder.
+3. Upload `.aab` to Google Play Console and complete store requirements.
+4. Full checklist: `docs/GOOGLE_PLAY_RELEASE_GUIDE.md`
 
 ## Notes
 - This system uses only Excel files for data, as requested.

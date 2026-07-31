@@ -1,7 +1,7 @@
 {
   "name": "Gina's Sari-Sari Store",
   "short_name": "Gina Store",
-  "start_url": "/dashboard",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#f6f7f2",
   "theme_color": "#24573d",

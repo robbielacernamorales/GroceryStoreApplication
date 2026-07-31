@@ -1,6 +1,7 @@
 from grocerystore.app import create_app
+from grocerystore.config import CONFIG
 
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host=CONFIG.host, port=CONFIG.port, debug=CONFIG.debug)
