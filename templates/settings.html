@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="panel">
+    <h3>Store Settings</h3>
+    <form method="post" class="grid-form cols-4">
+        <label>Store Name<input name="store_name" value="{{ current_store_name }}" required></label>
+        <label>Low-Stock Threshold<input name="threshold" type="number" min="0" value="{{ current_threshold }}" required></label>
+        <button type="submit">Save Settings</button>
+    </form>
+    <p style="margin-top: 10px;">Backup workbook now: <a href="{{ url_for('backup') }}">Create Backup</a></p>
+</section>
+{% endblock %}

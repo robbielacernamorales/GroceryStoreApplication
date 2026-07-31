@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="panel">
+    <h3>One-Shot Multi-Item Sale</h3>
+    <p>Add all purchased items below, then save once.</p>
+
+    <form method="post" id="batch-sale-form" class="grid-form">
+        <div class="table-wrap">
+            <table id="sale-lines-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Stock</th>
+                        <th>Unit Price</th>
+                        <th>Line Total</th>
+                        <th>Note</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="sale-lines-body">
+                    <tr class="sale-line-row">
+                        <td>
+                            <select name="item_id" class="item-select" required>
+                                <option value="">Select item</option>
+                                {% for item in items %}
+                                    <option value="{{ item.item_id }}" data-stock="{{ item.quantity }}" data-price="{{ item.selling_price }}">{{ item.item_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                        <td><input name="quantity" class="qty-input" type="number" min="1" required value="1"></td>
+                        <td><input class="stock-display" type="text" value="-" readonly></td>
+                        <td><input class="price-display" type="text" value="0.00" readonly></td>
+                        <td><input class="line-total-display" type="text" value="0.00" readonly></td>
+                        <td><input name="line_notes" placeholder="Optional"></td>
+                        <td><button type="button" class="alt remove-line-btn">Remove</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="sales-actions">
+            <button type="button" id="add-line-btn" class="alt">Add Another Item</button>
+        </div>
+
+        <label>Batch Notes
+            <input name="batch_notes" placeholder="Optional overall note">
+        </label>
+
+        <div class="checkout-bar">
+            <div>
+                <strong>Total Items:</strong> <span id="cart-item-count">0</span>
+            </div>
+            <div>
+                <strong>Projected Gross:</strong> <span id="cart-total-gross">0.00</span>
+            </div>
+            <button type="submit">Save All Items In One Shot</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel">
+    <h3>Recent Transactions</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Gross</th>
+                    <th>Cost</th>
+                    <th>Net</th>
+                    <th>User</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tx in transactions %}
+                <tr>
+                    <td>{{ tx.timestamp }}</td>
+                    <td>{{ tx.type }}</td>
+                    <td>{{ tx.item_name }}</td>
+                    <td>{{ tx.quantity }}</td>
+                    <td>{{ tx.total_gross }}</td>
+                    <td>{{ tx.total_cost }}</td>
+                    <td>{{ tx.total_net }}</td>
+                    <td>{{ tx.username }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

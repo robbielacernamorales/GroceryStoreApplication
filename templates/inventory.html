@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="panel">
+    <h3>Add Inventory Item</h3>
+    <form method="post" class="grid-form cols-5">
+        <label>Item Name<input name="item_name" required></label>
+        <label>Category<input name="category" value="General"></label>
+        <label>Starting Quantity<input type="number" name="quantity" min="0" required></label>
+        <label>Cost Price<input type="number" name="cost_price" step="0.01" min="0" required></label>
+        <label>Selling Price<input type="number" name="selling_price" step="0.01" min="0" required></label>
+        <button type="submit">Add Item</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h3>Inventory List</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Category</th>
+                    <th>Qty</th>
+                    <th>Cost</th>
+                    <th>Selling</th>
+                    <th>Stock Value</th>
+                    <th>Status</th>
+                    <th>Update Details</th>
+                    <th>Adjust Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.item_name }}</td>
+                    <td>{{ item.category }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.cost_price }}</td>
+                    <td>{{ item.selling_price }}</td>
+                    <td>{{ item.stock_value }}</td>
+                    <td>{% if item.low_stock %}<span class="badge-low">Low</span>{% else %}OK{% endif %}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('inventory_update', item_id=item.item_id) }}" class="grid-form">
+                            <input name="item_name" value="{{ item.item_name }}" required>
+                            <input name="category" value="{{ item.category }}">
+                            <input name="cost_price" value="{{ item.cost_price }}" type="number" step="0.01" min="0" required>
+                            <input name="selling_price" value="{{ item.selling_price }}" type="number" step="0.01" min="0" required>
+                            <button type="submit" class="alt">Save</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="post" action="{{ url_for('inventory_adjust', item_id=item.item_id) }}" class="grid-form">
+                            <input name="delta_qty" type="number" required placeholder="+20 or -5">
+                            <input name="notes" placeholder="Reason / supplier">
+                            <button type="submit">Apply</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

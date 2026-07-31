@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="panel">
+    <div class="section-head">
+        <h3>Revenue Reports</h3>
+        <div class="pill-nav">
+            <a href="{{ url_for('reports', period='daily') }}" class="{% if selected_period == 'daily' %}active{% endif %}">Daily</a>
+            <a href="{{ url_for('reports', period='weekly') }}" class="{% if selected_period == 'weekly' %}active{% endif %}">Weekly</a>
+            <a href="{{ url_for('reports', period='monthly') }}" class="{% if selected_period == 'monthly' %}active{% endif %}">Monthly</a>
+        </div>
+    </div>
+
+    <div class="card-grid" style="margin-top: 12px;">
+        <article class="card"><h3>Gross</h3><p class="metric">{{ summary.gross }}</p></article>
+        <article class="card"><h3>COGS</h3><p class="metric">{{ summary.cost }}</p></article>
+        <article class="card"><h3>Net</h3><p class="metric">{{ summary.net }}</p></article>
+        <article class="card"><h3>Transactions</h3><p class="metric">{{ summary.count }}</p></article>
+    </div>
+
+    <p style="margin-top: 12px;">
+        <a href="{{ url_for('export_report', report_type=selected_period) }}"><button>Download {{ selected_period|title }} Revenue Report</button></a>
+        <a href="{{ url_for('export_report', report_type='inventory') }}"><button class="alt">Download Inventory Report</button></a>
+    </p>
+</section>
+
+<section class="panel">
+    <h3>Period Comparison</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Period</th><th>Gross</th><th>COGS</th><th>Net</th></tr></thead>
+            <tbody>
+                <tr><td>Daily</td><td>{{ daily.gross }}</td><td>{{ daily.cost }}</td><td>{{ daily.net }}</td></tr>
+                <tr><td>Weekly</td><td>{{ weekly.gross }}</td><td>{{ weekly.cost }}</td><td>{{ weekly.net }}</td></tr>
+                <tr><td>Monthly</td><td>{{ monthly.gross }}</td><td>{{ monthly.cost }}</td><td>{{ monthly.net }}</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h3>Top Items (Selected Period)</h3>
+    {% if top_items %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Item</th><th>Units Sold</th></tr></thead>
+            <tbody>
+                {% for item_name, qty in top_items %}
+                <tr><td>{{ item_name }}</td><td>{{ qty }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No sales data in this period.</p>
+    {% endif %}
+</section>
+
+<section class="panel">
+    <h3>Inventory List Report</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th><th>Category</th><th>Qty</th><th>Cost</th><th>Selling</th><th>Stock Value</th><th>Potential Revenue</th><th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in inventory_rows %}
+                <tr>
+                    <td>{{ row.item_name }}</td>
+                    <td>{{ row.category }}</td>
+                    <td>{{ row.quantity }}</td>
+                    <td>{{ row.cost_price }}</td>
+                    <td>{{ row.selling_price }}</td>
+                    <td>{{ row.stock_value }}</td>
+                    <td>{{ row.potential_revenue }}</td>
+                    <td>{% if row.low_stock %}<span class="badge-low">Low</span>{% else %}OK{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

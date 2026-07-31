@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card-grid">
+    <article class="card">
+        <h3>Daily Gross</h3>
+        <p class="metric">{{ periods.daily.gross }}</p>
+        <p>Net: {{ periods.daily.net }}</p>
+    </article>
+    <article class="card">
+        <h3>Weekly Gross</h3>
+        <p class="metric">{{ periods.weekly.gross }}</p>
+        <p>Net: {{ periods.weekly.net }}</p>
+    </article>
+    <article class="card">
+        <h3>Monthly Gross</h3>
+        <p class="metric">{{ periods.monthly.gross }}</p>
+        <p>Net: {{ periods.monthly.net }}</p>
+    </article>
+    <article class="card">
+        <h3>Inventory Items</h3>
+        <p class="metric">{{ inventory_count }}</p>
+        <p>Low stock: {{ low_stock|length }}</p>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="section-head">
+        <h3>Low Stock Prompt</h3>
+        <span class="badge-low">Threshold {{ threshold }}</span>
+    </div>
+    {% if low_stock %}
+        <p>Inventory has reached low stock limits. Please restock soon.</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in low_stock %}
+                        <tr>
+                            <td>{{ item.item_name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.category }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No low-stock items right now.</p>
+    {% endif %}
+</section>
+
+<section class="panel">
+    <h3>Top Selling Items Today</h3>
+    {% if top_daily %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Item</th><th>Units Sold</th></tr>
+                </thead>
+                <tbody>
+                    {% for item_name, qty in top_daily %}
+                        <tr><td>{{ item_name }}</td><td>{{ qty }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No sales yet for today.</p>
+    {% endif %}
+</section>
+{% endblock %}

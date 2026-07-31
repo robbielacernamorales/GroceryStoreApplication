@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#24573d">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>{{ store_name }}</title>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        {% if current_user %}
+        <aside class="left-rail">
+            <div class="brand-mark" title="{{ store_name }}">
+                <i class="fa-solid fa-store"></i>
+            </div>
+            <nav class="rail-nav">
+                <a class="rail-item {% if request.path == '/dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}" title="Dashboard"><i class="fa-solid fa-gauge-high"></i></a>
+                <a class="rail-item {% if request.path.startswith('/inventory') %}active{% endif %}" href="{{ url_for('inventory') }}" title="Inventory"><i class="fa-solid fa-boxes-stacked"></i></a>
+                <a class="rail-item {% if request.path.startswith('/sales') %}active{% endif %}" href="{{ url_for('sales') }}" title="Sales"><i class="fa-solid fa-cash-register"></i></a>
+                <a class="rail-item {% if request.path.startswith('/reports') %}active{% endif %}" href="{{ url_for('reports') }}" title="Reports"><i class="fa-solid fa-chart-column"></i></a>
+                <a class="rail-item {% if request.path.startswith('/users') %}active{% endif %}" href="{{ url_for('users') }}" title="Users"><i class="fa-solid fa-users"></i></a>
+                <a class="rail-item {% if request.path.startswith('/settings') %}active{% endif %}" href="{{ url_for('settings') }}" title="Settings"><i class="fa-solid fa-gear"></i></a>
+            </nav>
+            <a class="rail-item rail-bottom" href="{{ url_for('logout') }}" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i></a>
+        </aside>
+        {% endif %}
+
+        <main class="main-panel {% if not current_user %}auth-panel{% endif %}">
+            {% if current_user %}
+            <header class="top-header">
+                <div>
+                    <h1>{{ store_name }}</h1>
+                    <p class="subtitle">Welcome, {{ current_user }}{% if user_role %} ({{ user_role }}){% endif %}</p>
+                </div>
+                <div class="header-pill {% if low_stock_count > 0 %}warn{% endif %}">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Low Stock: {{ low_stock_count }} item(s)</span>
+                </div>
+            </header>
+            {% endif %}
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <section class="flash-wrap">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </section>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register("{{ url_for('static', filename='sw.js') }}");
+            });
+        }
+    </script>
+</body>
+</html>
