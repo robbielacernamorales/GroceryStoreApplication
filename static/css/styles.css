@@ -266,6 +266,17 @@ button.alt {
     min-width: 110px;
 }
 
+.item-lookup {
+    width: 100%;
+}
+
+.lookup-meta {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #587366;
+    line-height: 1.3;
+}
+
 .sales-actions {
     display: flex;
     justify-content: flex-start;

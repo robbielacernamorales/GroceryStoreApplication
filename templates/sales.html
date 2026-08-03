@@ -3,7 +3,7 @@
 {% block content %}
 <section class="panel">
     <h3>One-Shot Multi-Item Sale</h3>
-    <p>Add all purchased items below, then save once.</p>
+    <p>Type item number then press Enter, or search by keyword with autocomplete suggestions.</p>
 
     <form method="post" id="batch-sale-form" class="grid-form">
         <div class="table-wrap">
@@ -22,12 +22,9 @@
                 <tbody id="sale-lines-body">
                     <tr class="sale-line-row">
                         <td>
-                            <select name="item_id" class="item-select" required>
-                                <option value="">Select item</option>
-                                {% for item in items %}
-                                    <option value="{{ item.item_id }}" data-stock="{{ item.quantity }}" data-price="{{ item.selling_price }}">{{ item.item_name }}</option>
-                                {% endfor %}
-                            </select>
+                            <input class="item-lookup" list="inventory-item-options" placeholder="Item # or keyword" autocomplete="off" required>
+                            <input type="hidden" name="item_id" class="item-id-input" required>
+                            <div class="lookup-meta">No item selected</div>
                         </td>
                         <td><input name="quantity" class="qty-input" type="number" min="1" required value="1"></td>
                         <td><input class="stock-display" type="text" value="-" readonly></td>
@@ -43,6 +40,15 @@
         <div class="sales-actions">
             <button type="button" id="add-line-btn" class="alt">Add Another Item</button>
         </div>
+
+        <datalist id="inventory-item-options">
+            {% for item in items %}
+            <option value="{{ item.item_id }}">{{ item.item_name }}</option>
+            <option value="{{ item.item_name }}">{{ item.item_id }}</option>
+            {% endfor %}
+        </datalist>
+
+        <script id="inventory-item-catalog" type="application/json">{{ items|tojson }}</script>
 
         <label>Batch Notes
             <input name="batch_notes" placeholder="Optional overall note">
